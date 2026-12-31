@@ -19,4 +19,13 @@ jobs:
           echo "HTTP 200 page matches index.html"
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/missing)" = 404
           echo "Missing page returns HTTP 404"
+          docker ps --filter name=nginx-lab --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+          google-chrome --headless --disable-gpu --window-size=1280,720 --screenshot="$PWD/site.png" http://127.0.0.1:8080/ 2> /tmp/chrome.log
+          test -s site.png
           docker stop nginx-lab
+      - name: Save browser screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: nginx-page
+          path: site.png
+          if-no-files-found: error
