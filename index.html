@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docker Practice | NGINX</title>
+  <style>
+    * { box-sizing: border-box }
+    body { margin: 0; background: #10263b; color: #f5faff; font: 1rem/1.6 system-ui, sans-serif }
+    main { width: min(90%, 58rem); margin: auto; min-height: 100vh; display: grid; align-content: center }
+    header, footer { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap }
+    header { color: #72e6c0; font: bold .85rem monospace; letter-spacing: .1em }
+    h1 { margin: 3rem 0 1rem; font-size: clamp(2.6rem, 8vw, 5.8rem); line-height: 1.05; letter-spacing: -.05em }
+    span { color: #72e6c0 }
+    p { max-width: 34em; color: #c9d9e5; font-size: 1.15rem }
+    footer { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid #476075; font-family: monospace }
+  </style>
+</head>
+<body>
+  <main>
+    <header>DOCKER PRACTICE <span>ASSIGNMENT 04</span></header>
+    <h1>NGINX on <span>Ubuntu</span></h1>
+    <p>NGINX serves this page from a Docker container. The custom server configuration maps requests on port 80 to the site directory.</p>
+    <footer><b>ubuntu:latest</b><b>mysite.conf</b><b>/var/www/mysite/index.html</b></footer>
+  </main>
+</body>
+</html>
