@@ -1,0 +1,22 @@
+name: Test NGINX container
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Ubuntu image
+        run: docker build -t nginx-mysite .
+      - name: Run and verify NGINX
+        run: |
+          docker run --rm -d --name nginx-lab -p 127.0.0.1:8080:80 nginx-mysite
+          docker exec nginx-lab nginx -t
+          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/ -o /tmp/result.html
+          diff index.html /tmp/result.html
+          echo "HTTP 200 page matches index.html"
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/missing)" = 404
+          echo "Missing page returns HTTP 404"
+          docker stop nginx-lab
